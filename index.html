@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miracle Hotel Addis Ababa | Luxury Accommodation & Services</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Three.js for 3D Hero Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        miracle: {
+                            navy: '#232f4b',
+                            teal: '#4fb2c9',
+                            gold: '#c2a67e',
+                            light: '#f5f7fa',
+                        }
+                    },
+                    boxShadow: {
+                        'elegant': '0 10px 40px -10px rgba(0,0,0,0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(35, 47, 75, 0.4) 0%, rgba(35, 47, 75, 0.7) 100%);
+        }
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #1a2235;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-miracle-light antialiased">
+
+    <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-gradient-to-b from-black/60 to-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center">
+                        <span class="font-serif text-white font-bold text-xl">M</span>
+                    </div>
+                    <span class="font-serif text-white text-2xl tracking-wide">Miracle Hotel</span>
+                </div>
+                <nav class="hidden md:flex space-x-8 text-white text-sm uppercase tracking-wider font-medium">
+                    <a href="#" class="hover:text-miracle-teal transition-colors">Home</a>
+                    <a href="#rooms" class="hover:text-miracle-teal transition-colors">Rooms</a>
+                    <a href="#dining" class="hover:text-miracle-teal transition-colors">Dining</a>
+                    <a href="#services" class="hover:text-miracle-teal transition-colors">Services</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative h-screen min-h-[600px] flex items-center justify-center" id="hero">
+        <div id="canvas-container"></div>
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto mt-16">
+            <h1 class="font-serif text-5xl md:text-8xl text-white mb-6 leading-tight">Experience the <br/><span class="italic font-light">Miracle.</span></h1>
+            <p class="text-white/90 text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto">Luxury living in the heart of Addis Ababa. Your gateway to comfort, dining, and seamless transit.</p>
+            <a href="#rooms" class="inline-block border border-white text-white px-8 py-3 rounded-full uppercase tracking-wider text-sm hover:bg-white hover:text-miracle-navy transition-all duration-300">Explore Stays</a>
+        </div>
+    </section>
+
+    <!-- Booking Widget (Overlapping Hero) -->
+    <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 md:-mt-16">
+        <div class="bg-miracle-navy rounded-lg shadow-2xl flex flex-col lg:flex-row overflow-hidden">
+            <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1 p-2 bg-miracle-navy">
+                
+                <!-- Check In -->
+                <div class="p-4 flex flex-col justify-center relative">
+                    <label class="text-white/70 text-xs uppercase mb-1">Check-in: *</label>
+                    <div class="relative">
+                        <input type="date" class="w-full bg-white/10 border border-white/20 text-white rounded p-3 focus:outline-none focus:border-miracle-teal appearance-none cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Check Out -->
+                <div class="p-4 flex flex-col justify-center">
+                    <label class="text-white/70 text-xs uppercase mb-1">Check-out: *</label>
+                    <div class="relative">
+                        <input type="date" class="w-full bg-white/10 border border-white/20 text-white rounded p-3 focus:outline-none focus:border-miracle-teal appearance-none cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Adults -->
+                <div class="p-4 flex flex-col justify-center">
+                    <label class="text-white/70 text-xs uppercase mb-1">Adults:</label>
+                    <select class="w-full bg-white/10 border border-white/20 text-white rounded p-3 focus:outline-none focus:border-miracle-teal appearance-none cursor-pointer">
+                        <option value="1" class="text-black">1 Adult</option>
+                        <option value="2" class="text-black" selected>2 Adults</option>
+                        <option value="3" class="text-black">3 Adults</option>
+                        <option value="4" class="text-black">4 Adults</option>
+                    </select>
+                </div>
+
+                <!-- Children -->
+                <div class="p-4 flex flex-col justify-center">
+                    <label class="text-white/70 text-xs uppercase mb-1">Children:</label>
+                    <select class="w-full bg-white/10 border border-white/20 text-white rounded p-3 focus:outline-none focus:border-miracle-teal appearance-none cursor-pointer">
+                        <option value="0" class="text-black" selected>0 Children</option>
+                        <option value="1" class="text-black">1 Child</option>
+                        <option value="2" class="text-black">2 Children</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Search Button -->
+            <button class="bg-miracle-teal text-white font-bold tracking-wider uppercase px-12 py-6 lg:py-0 hover:bg-teal-400 transition-colors w-full lg:w-auto h-full flex items-center justify-center">
+                Search
+            </button>
+        </div>
+    </div>
+
+    <section class="py-24 bg-miracle-light" id="about">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Left: Overlapping Images (Luviana Style) -->
+                <div class="relative h-[600px] w-full hidden md:block">
+                    <!-- Top Left Image -->
+                    <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/400x500/232f4b/ffffff?text=Resort+Pool'"
+                         alt="Resort Pool" 
+                         class="absolute top-0 left-0 w-2/3 h-[70%] object-cover rounded shadow-xl z-10">
+                    
+                    <!-- Bottom Right Image: Updated with a premium suite view -->
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/400x400/4fb2c9/ffffff?text=Luxury+Suite'"
+                         alt="Luxury Suite View" 
+                         class="absolute bottom-0 right-0 w-2/3 h-[55%] object-cover rounded shadow-2xl z-20 border-8 border-miracle-light">
+                    
+                    <!-- Decorative Background Element -->
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 border border-miracle-gold/30 rounded-full z-0 opacity-50"></div>
+                </div>
+
+                <!-- Mobile Image Fallback -->
+                <div class="md:hidden mb-10">
+                     <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/800x600/232f4b/ffffff?text=Welcome+to+Miracle'"
+                         alt="Resort" class="w-full rounded shadow-lg">
+                </div>
+
+                <!-- Right: Text Content -->
+                <div>
+                    <h4 class="text-miracle-gold font-bold tracking-widest uppercase text-xs mb-3">Raising Comfort to the Highest Level</h4>
+                    <h2 class="font-serif text-4xl md:text-5xl text-miracle-navy mb-6 leading-tight">Welcome to <br>Miracle Hotel Resort</h2>
+                    
+                    <p class="text-gray-600 mb-6 font-light leading-relaxed">
+                        The Miracle Hotel is the right choice for visitors who are searching for a combination of charm and a convenient position from where to explore surroundings. We offer a seamless ecosystem of stay, dining, and effortless transit.
+                    </p>
+                    <p class="text-gray-600 mb-8 font-light leading-relaxed">
+                        The rooms are arranged on the first, second and third floors. On the top floor, there is also a charming terrace or solarium available for the use of guests, from where you can enjoy the view.
+                    </p>
+                    
+                    <a href="#" class="inline-block bg-miracle-gold text-white px-8 py-3 rounded-full uppercase tracking-wider text-sm hover:bg-yellow-700 transition-colors shadow-lg">
+                        Read More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white" id="rooms">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h4 class="text-miracle-gold font-bold tracking-widest uppercase text-xs mb-3">Find Your Perfect Stay</h4>
+                <h2 class="font-serif text-4xl md:text-5xl text-miracle-navy">Featured Rooms & Suites</h2>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="flex justify-center space-x-4 md:space-x-8 mb-12 border-b pb-4">
+                <button class="text-miracle-navy font-medium border-b-2 border-miracle-teal pb-1">All Rooms</button>
+                <button class="text-gray-400 hover:text-miracle-navy transition-colors pb-1">Couples</button>
+                <button class="text-gray-400 hover:text-miracle-navy transition-colors pb-1">Family</button>
+                <button class="text-gray-400 hover:text-miracle-navy transition-colors pb-1">Business</button>
+            </div>
+
+            <!-- Room Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Room Card 1 -->
+                <div class="group bg-white rounded-lg overflow-hidden shadow-elegant border border-gray-100 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x400/232f4b/ffffff?text=Presidential+Suite'"
+                             alt="Presidential Suite" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-miracle-navy text-white text-xs font-bold px-3 py-1 rounded">Top Tier</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-miracle-navy mb-2">Presidential Suite</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4 space-x-4">
+                            <span><i class="fas fa-vector-square text-miracle-teal mr-1"></i> 120m²</span>
+                            <span><i class="fas fa-bed text-miracle-teal mr-1"></i> King Bed</span>
+                            <span><i class="fas fa-water text-miracle-teal mr-1"></i> Ocean View</span>
+                        </div>
+                        <p class="text-gray-600 font-light text-sm mb-6 line-clamp-2">Ultimate luxury with panoramic views, a private jacuzzi, and exclusive lounge access.</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-400 uppercase">Starting from</span>
+                                <span class="text-xl font-semibold text-miracle-navy">$450 <span class="text-sm font-normal text-gray-500">/night</span></span>
+                            </div>
+                            <a href="tel:+251115505000" class="text-miracle-teal font-medium uppercase tracking-wider text-sm hover:text-miracle-navy transition-colors border-b border-transparent hover:border-miracle-navy pb-1">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room Card 2 -->
+                <div class="group bg-white rounded-lg overflow-hidden shadow-elegant border border-gray-100 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x400/4fb2c9/ffffff?text=Executive+Room'"
+                             alt="Executive Room" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-miracle-navy mb-2">Executive Double</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4 space-x-4">
+                            <span><i class="fas fa-vector-square text-miracle-teal mr-1"></i> 65m²</span>
+                            <span><i class="fas fa-bed text-miracle-teal mr-1"></i> 2 Queen Beds</span>
+                            <span><i class="fas fa-city text-miracle-teal mr-1"></i> City View</span>
+                        </div>
+                        <p class="text-gray-600 font-light text-sm mb-6 line-clamp-2">Perfect for business or family stays, featuring a dedicated workspace and premium espresso machine.</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-400 uppercase">Starting from</span>
+                                <span class="text-xl font-semibold text-miracle-navy">$220 <span class="text-sm font-normal text-gray-500">/night</span></span>
+                            </div>
+                            <a href="tel:+251115505000" class="text-miracle-teal font-medium uppercase tracking-wider text-sm hover:text-miracle-navy transition-colors border-b border-transparent hover:border-miracle-navy pb-1">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room Card 3 -->
+                <div class="group bg-white rounded-lg overflow-hidden shadow-elegant border border-gray-100 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x400/c2a67e/ffffff?text=Classic+Room'"
+                             alt="Classic Room" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-miracle-navy mb-2">Classic Superior</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4 space-x-4">
+                            <span><i class="fas fa-vector-square text-miracle-teal mr-1"></i> 40m²</span>
+                            <span><i class="fas fa-bed text-miracle-teal mr-1"></i> Queen Bed</span>
+                            <span><i class="fas fa-tree text-miracle-teal mr-1"></i> Garden View</span>
+                        </div>
+                        <p class="text-gray-600 font-light text-sm mb-6 line-clamp-2">Cozy, elegantly designed rooms equipped with fast Wi-Fi and rain showers for absolute comfort.</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-400 uppercase">Starting from</span>
+                                <span class="text-xl font-semibold text-miracle-navy">$150 <span class="text-sm font-normal text-gray-500">/night</span></span>
+                            </div>
+                            <a href="tel:+251115505000" class="text-miracle-teal font-medium uppercase tracking-wider text-sm hover:text-miracle-navy transition-colors border-b border-transparent hover:border-miracle-navy pb-1">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- This section mimics the beautiful blue overlap design in the reference image -->
+    <section class="py-20 relative bg-miracle-light" id="dining">
+        <div class="max-w-7xl mx-auto">
+            <div class="relative lg:flex lg:items-center">
+                
+                <!-- Background Image (Left/Full) -->
+                <div class="lg:w-3/4 relative grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x600/232f4b/ffffff?text=Fine+Dining'"
+                         alt="Fine Dining" 
+                         class="w-full h-[500px] lg:h-[650px] object-cover rounded-lg shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x600/4fb2c9/ffffff?text=Luxury+Pool'"
+                         alt="Luxury Pool" 
+                         class="w-full h-[500px] lg:h-[650px] object-cover rounded-lg shadow-lg">
+                </div>
+
+                <!-- Overlapping Amenities Box (Right) -->
+                <div class="relative lg:absolute lg:right-0 lg:w-1/2 bg-miracle-teal text-white p-10 md:p-14 lg:p-16 rounded-l-lg shadow-2xl -mt-24 lg:mt-0 mx-4 lg:mx-0 z-20">
+                    <!-- Subtle watermark decoration -->
+                    <div class="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
+                        <i class="fas fa-leaf text-9xl"></i>
+                    </div>
+
+                    <h2 class="font-serif text-3xl md:text-4xl mb-6">Taste & Unwind <br>Our Amenities</h2>
+                    <p class="font-light text-white/90 mb-10 leading-relaxed">
+                        Experience our culinary philosophy at the main restaurant, or relax in our lounge. Beyond the room, we ensure your stay is seamless with premium convenience and transport solutions.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-y-6 gap-x-4">
+                        <div class="flex items-center text-sm md:text-base">
+                            <i class="fas fa-swimmer w-6"></i> <span>Swimming pool</span>
+                        </div>
+                        <div class="flex items-center text-sm md:text-base">
+                            <i class="fas fa-utensils w-6"></i> <span>Fine Dining</span>
+                        </div>
+                        <div class="flex items-center text-sm md:text-base">
+                            <i class="fas fa-spa w-6"></i> <span>Spa & massage</span>
+                        </div>
+                        <div class="flex items-center text-sm md:text-base">
+                            <i class="fas fa-car w-6"></i> <span>Airport Shuttle</span>
+                        </div>
+                        <div class="flex items-center text-sm md:text-base">
+                            <i class="fas fa-concierge-bell w-6"></i> <span>24/7 Concierge</span>
+                        </div>
+                        <div class="flex items-center text-sm md:text-base">
+                            <i class="fas fa-dumbbell w-6"></i> <span>Gym & yoga</span>
+                        </div>
+                        <div class="flex items-center text-sm md:text-base">
+                            <i class="fas fa-cocktail w-6"></i> <span>Lounge Bar</span>
+                        </div>
+                        <div class="flex items-center text-sm md:text-base">
+                            <i class="fas fa-store w-6"></i> <span>In-house Market</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-miracle-navy text-white pt-20 pb-10" id="services">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+                <!-- Brand Section -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-full border border-white flex items-center justify-center">
+                            <span class="font-serif text-white font-bold text-lg">M</span>
+                        </div>
+                        <span class="font-serif text-xl tracking-wide">Miracle Hotel</span>
+                    </div>
+                    <p class="text-white/60 font-light text-sm mb-6 max-w-sm">Experience authentic Ethiopian hospitality in the heart of Addis Ababa at Gabon Street, Kirkos. We offer premium comfort, exceptional dining, and seamless transit solutions.</p>
+                    
+                    <!-- Social Media Icons -->
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-white/60 hover:text-miracle-teal transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white/60 hover:text-miracle-teal transition-colors duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white/60 hover:text-miracle-teal transition-colors duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white/60 hover:text-miracle-teal transition-colors duration-300">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact & Location Section -->
+                <div>
+                    <h4 class="font-serif text-lg mb-6">Contact & Location</h4>
+                    <div class="space-y-4 text-sm text-white/60 font-light">
+                        <p class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-miracle-teal"></i>
+                            <span>Gabon Street, Kirkos,<br>Addis Ababa, Ethiopia</span>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i class="fas fa-phone-alt text-miracle-teal"></i>
+                            <span>+251 11 550 5000</span>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-miracle-teal"></i>
+                            <span>info@miraclehotel.et</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-white/50 text-xs font-light">
+                &copy; 2026 Miracle Hotel Addis Ababa. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 3D Animation Logic ---
+        window.onload = function() {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color('#1a2235');
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 100;
+            camera.position.y = 30;
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+            
+            const geometry = new THREE.PlaneGeometry(400, 400, 60, 60);
+            const material = new THREE.MeshPhongMaterial({ color: 0x4fb2c9, wireframe: true, transparent: true, opacity: 0.15 });
+            const plane = new THREE.Mesh(geometry, material);
+            plane.rotation.x = -Math.PI / 2;
+            scene.add(plane);
+            
+            scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+            dirLight.position.set(0, 50, 50);
+            scene.add(dirLight);
+
+            const positionAttribute = geometry.attributes.position;
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const time = clock.getElapsedTime() * 0.5;
+                for (let i = 0; i < positionAttribute.count; i++) {
+                    const x = positionAttribute.getX(i);
+                    const y = positionAttribute.getY(i);
+                    positionAttribute.setZ(i, Math.sin(x * 0.05 + time) * 3 + Math.cos(y * 0.05 + time * 0.8) * 3);
+                }
+                positionAttribute.needsUpdate = true;
+                renderer.render(scene, camera);
+            }
+            animate();
+        };
+    </script>
+</body>
+</html>
